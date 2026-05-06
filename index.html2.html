@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <!-- A-Frame と AR.js の読み込み -->
+  <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  
+  <body style="margin : 0px; overflow: hidden;">
+    <a-scene embedded arjs>
+      
+      <!-- 画像素材の読み込み設定 -->
+      <a-assets>
+        <!-- srcのところを、GitHubに上げた実際のファイル名に書き換えてください -->
+        <img id="apple-img" src="apple.png">
+      </a-assets>
+
+      <!-- HIマーカーの設定 -->
+      <a-marker preset="hiro">
+        <!-- position: 0 0.5 0 (マーカーの少し上に表示) -->
+        <!-- rotation: -90 0 0 (マーカーに対して垂直に立たせる設定) -->
+        <!-- width/height: 画像の縦横比に合わせて調整してください -->
+        <a-image 
+          src="#apple-img" 
+          position="0 0.8 0" 
+          width="1.2" 
+          height="1.2" 
+          rotation="-90 0 0">
+        </a-image>
+        
+        <!-- おまけ：文字も浮かび上がらせる -->
+        <a-text value="Eat me?" position="-0.4 1.5 0" color="red" rotation="-90 0 0"></a-text>
+      </a-marker>
+
+      <a-entity camera></a-entity>
+    </a-scene>
+  </body>
+</html>
